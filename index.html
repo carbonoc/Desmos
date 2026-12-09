@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Usage Tracker Demo</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fff;
+  font-family: "Helvetica Neue", Helvetica, sans-serif;
+  font-weight: 200;
+  color: #777;
+}
+.screen {
+  min-height: 100dvh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px;
+}
+.close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 32px;
+  font-weight: 300;
+  color: #888;
+  background: none;
+  border: none;
+}
+.summary {
+  width: 100%;
+  margin-top: 16vh;
+}
+.message {
+  font-size: 23px;
+  font-weight: 200;
+  line-height: 1.5;
+}
+.duration {
+  font-size: 65px;
+  font-weight: 100;
+  color: #444;
+  margin: 8px 0;
+}
+.start {
+  font-size: 16px;
+  font-weight: 200;
+  color: #999;
+}
+.badge {
+  display: inline-block;
+  background: #777;
+  color: white;
+  border-radius: 30px;
+  padding: 5px 12px;
+  font-size: 13px;
+  margin-top: 15px;
+  font-weight: 400;
+}
+.bottom {
+  margin-top: auto;
+  width: 100%;
+  padding-top: 40px;
+}
+.instructions {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #888;
+  margin-bottom: 20px;
+}
+.notice {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.action {
+  width: 100%;
+  height: 52px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 300;
+  margin-bottom: 10px;
+}
+.done {
+  border: 1px solid #ccc;
+  background: white;
+  color: #888;
+}
+.continue {
+  background: #2864ce;
+  color: white;
+  border: none;
+}
+.prototype {
+  font-size: 11px;
+  font-weight: 400;
+  color: #777;
+  margin: 4px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="screen">
+
+  <button class="close" onclick="edit()">×</button>
+
+  <div class="summary">
+    <div class="message">
+      You've been using the
+      <span id="app">calculator</span>
+      <br>for
+    </div>
+
+    <div class="duration" id="duration"
+         onclick="edit()">1 minute</div>
+
+    <div class="start" onclick="edit()">
+      Start time:
+      <span id="start">3:39:56 PM</span>
+    </div>
+
+    <div class="badge">
+      ⛨ App Self-Lock
+    </div>
+  </div>
+
+  <div class="bottom">
+
+    <div class="instructions">
+      If you're not done using the calculator, press "Continue Session".
+    </div>App Self-Lock will end when you are done.
+
+    <div class="notice">
+    
+    </div>
+
+    <button class="action done" onclick="finish()">
+      I'm Done
+    </button>
+
+    <button class="action continue" onclick="resume()">
+      Continue Session
+    </button>
+
+    <div class="prototype">
+    </div>
+
+  </div>
+</div>
+
+<script>
+const fields = ["app", "duration", "start"];
+
+fields.forEach(id => {
+  const saved = localStorage.getItem(id);
+  if (saved !== null) {
+    document.getElementById(id).textContent = saved;
+  }
+});
+
+function edit() {
+  const labels = [
+    "Enter demo app name",
+    "Enter simulated duration",
+    "Enter simulated start time"
+  ];
+
+  fields.forEach((id, i) => {
+    const el = document.getElementById(id);
+    const value = prompt(labels[i], el.textContent);
+
+    if (value !== null && value.trim()) {
+      el.textContent = value;
+      localStorage.setItem(id, value);
+    }
+  });
+}
+
+function finish() {
+  alert("Demonstration session completed.");
+}
+
+function resume() {
+  alert("Simulated session resumed.");
+}
+</script>
+</body>
+</html>
