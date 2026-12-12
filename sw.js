@@ -1,3 +1,5 @@
+const CACHE = "demo-offline-v3";
+
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE).then(cache =>
@@ -21,9 +23,11 @@ self.addEventListener("fetch", event => {
 
     try {
       const response = await fetch(event.request);
+
       if (response.ok) {
         await cache.put(event.request, response.clone());
       }
+
       return response;
     } catch {
       const cached = await cache.match(
